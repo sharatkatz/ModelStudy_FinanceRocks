@@ -113,7 +113,7 @@ Codes required to preprocess the input data and execute a modeling pipeline on t
 
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-# 🛠️ Recommended Independent Variables for Total Revenue Model
+#  Recommended Independent Variables for Total Revenue Model
 The goal is to use variables that describe who the customer is (profile), how big they are (size), and what they use (adoption/usage), but not the direct outcome of the revenue calculation.
 
 ## 1. Customer Profile & Segmentation (Categorical)
@@ -266,7 +266,7 @@ Recommendation: Start with the Log-Linear/Log-Log Model (Form 1) as it naturally
 Based on https://www.statsmodels.org/stable/glm.html:
 The most appropriate distribution family to consider for modeling your Total Revenue (if you were to use a Generalized Linear Model (GLM) instead of the Log-Log/OLS approach) is the Gamma distribution or, more comprehensively, the Tweedie distribution.
 Here is the reasoning based on the characteristics of your revenue data:
-## 🔬 Recommended Distribution Family: Gamma
+## Recommended Distribution Family: Gamma
 
 ### Why the Gamma Distribution?
 
@@ -326,19 +326,19 @@ where:
 4. **All Variables Retained**: Keeps all features in the model, useful when all elasticities are theoretically important
 
 ### Pros
-- ✅ **Handles multicollinearity effectively** - crucial for correlated log-transformed variables
-- ✅ **Improves prediction accuracy** when many correlated predictors exist
-- ✅ **Computationally efficient** - closed-form solution available
-- ✅ **Stable coefficient estimates** - reduces variance in elasticity estimates
-- ✅ **Retains all features** - maintains interpretability of all elasticities
-- ✅ **Works well with small sample sizes** relative to number of predictors
+-  **Handles multicollinearity effectively** - crucial for correlated log-transformed variables
+-  **Improves prediction accuracy** when many correlated predictors exist
+-  **Computationally efficient** - closed-form solution available
+-  **Stable coefficient estimates** - reduces variance in elasticity estimates
+-  **Retains all features** - maintains interpretability of all elasticities
+-  **Works well with small sample sizes** relative to number of predictors
 
 ### Cons
-- ❌ **No feature selection** - all variables remain in the model (can be noisy)
-- ❌ **Less interpretable** when many weak predictors are present
-- ❌ **Requires hyperparameter tuning** (λ) via cross-validation
-- ❌ **Biased estimates** - coefficients are shrunk, affecting elasticity interpretation
-- ❌ **Scaling sensitive** - requires standardization of predictors
+-  **No feature selection** - all variables remain in the model (can be noisy)
+-  **Less interpretable** when many weak predictors are present
+-  **Requires hyperparameter tuning** (λ) via cross-validation
+-  **Biased estimates** - coefficients are shrunk, affecting elasticity interpretation
+-  **Scaling sensitive** - requires standardization of predictors
 
 ## Lasso Regression (L1 Regularization)
 
@@ -359,20 +359,20 @@ where:
 4. **Reduces Overfitting**: Particularly valuable in elasticity models with many candidate variables
 
 ### Pros
-- ✅ **Automatic feature selection** - identifies most important elasticities
-- ✅ **Produces sparse models** - easier interpretation with fewer variables
-- ✅ **Handles high-dimensional data** - works when p > n (more predictors than observations)
-- ✅ **Reduces overfitting** through both regularization and selection
-- ✅ **Identifies key drivers** - reveals which factors truly drive elasticity
-- ✅ **Improves model parsimony** - simpler, more generalizable models
+-  **Automatic feature selection** - identifies most important elasticities
+-  **Produces sparse models** - easier interpretation with fewer variables
+-  **Handles high-dimensional data** - works when p > n (more predictors than observations)
+-  **Reduces overfitting** through both regularization and selection
+-  **Identifies key drivers** - reveals which factors truly drive elasticity
+-  **Improves model parsimony** - simpler, more generalizable models
 
 ### Cons
-- ❌ **Arbitrary selection among correlated variables** - may randomly pick one from a correlated group
-- ❌ **Unstable with high multicollinearity** - selected variables can change with small data changes
-- ❌ **Biased estimates** for selected coefficients
-- ❌ **No closed-form solution** - requires iterative optimization
-- ❌ **May exclude important variables** if they're correlated with selected ones
-- ❌ **Requires hyperparameter tuning** (λ) via cross-validation
+-  **Arbitrary selection among correlated variables** - may randomly pick one from a correlated group
+-  **Unstable with high multicollinearity** - selected variables can change with small data changes
+-  **Biased estimates** for selected coefficients
+-  **No closed-form solution** - requires iterative optimization
+-  **May exclude important variables** if they're correlated with selected ones
+-  **Requires hyperparameter tuning** (λ) via cross-validation
 
 ## Elastic Net: Best of Both Worlds
 
@@ -382,13 +382,13 @@ Loss = RSS + λ₁ Σ|βⱼ| + λ₂ Σ(βⱼ²)
 ```
 
 ### Pros
-- ✅ **Feature selection with stability** - handles correlated variables better than Lasso
-- ✅ **Can select groups of correlated variables** - useful when multiple elasticities move together
-- ✅ **More robust** than pure Lasso in presence of multicollinearity
+-  **Feature selection with stability** - handles correlated variables better than Lasso
+-  **Can select groups of correlated variables** - useful when multiple elasticities move together
+-  **More robust** than pure Lasso in presence of multicollinearity
 
 ### Cons
-- ❌ **Two hyperparameters to tune** (λ₁ and λ₂) - more complex cross-validation
-- ❌ **Increased computational cost**
+-  **Two hyperparameters to tune** (λ₁ and λ₂) - more complex cross-validation
+-  **Increased computational cost**
 
 ## Comparison with Multiple Linear Regression (MLR)
 
@@ -483,7 +483,7 @@ lasso_cv.fit(X_scaled, y_log)
 
 Based on the data descriptors and the existing modeling pipeline, the following comprehensive strategies are implemented to identify the highest revenue generators:
 
-## 📊 Strategy 1: Direct Revenue Ranking
+##  Strategy 1: Direct Revenue Ranking
 
 ### Approach
 Rank companies by their **total discounted revenue** (the actual revenue after all discounts).
@@ -505,7 +505,7 @@ Rank companies by their **total discounted revenue** (the actual revenue after a
 
 ---
 
-## 💎 Strategy 2: Revenue Per Customer Segment
+##  Strategy 2: Revenue Per Customer Segment
 
 ### Approach
 Identify which **customer segments** generate the most revenue on average and in aggregate.
@@ -526,7 +526,7 @@ Identify which **customer segments** generate the most revenue on average and in
 
 ---
 
-## 🚀 Strategy 3: High-Value Feature Adopters
+##  Strategy 3: High-Value Feature Adopters
 
 ### Approach
 Identify companies that use **premium features** and generate high revenue.
@@ -544,7 +544,7 @@ Identify companies that use **premium features** and generate high revenue.
 
 ---
 
-## 📈 Strategy 4: High-Activity Users
+##  Strategy 4: High-Activity Users
 
 ### Approach
 Find companies with **high usage metrics** that correlate with revenue.
@@ -563,7 +563,7 @@ Find companies with **high usage metrics** that correlate with revenue.
 
 ---
 
-## 🎯 Strategy 5: Model-Predicted High-Value Companies
+##  Strategy 5: Model-Predicted High-Value Companies
 
 ### Approach
 Use the **trained OLS model** to identify companies with characteristics that predict high revenue.
@@ -583,7 +583,7 @@ Use the **trained OLS model** to identify companies with characteristics that pr
 
 ---
 
-## 💰 Strategy 6: Revenue Efficiency Analysis (Future Implementation)
+##  Strategy 6: Revenue Efficiency Analysis (Future Implementation)
 
 ### Approach
 Identify companies that generate **high revenue relative to their size/usage**.
@@ -601,7 +601,7 @@ Identify companies that generate **high revenue relative to their size/usage**.
 
 ---
 
-## 🔍 Strategy 7: Multi-Dimensional Scoring (Future Implementation)
+##  Strategy 7: Multi-Dimensional Scoring (Future Implementation)
 
 ### Approach
 Create a **composite score** combining multiple factors.
@@ -620,22 +620,22 @@ Create a **composite score** combining multiple factors.
 
 ---
 
-## 📋 Implementation Status
+##  Implementation Status
 
-### ✅ Currently Implemented (Strategies 1-5)
+###  Currently Implemented (Strategies 1-5)
 - Direct Revenue Ranking
 - Revenue Per Customer Segment
 - High-Value Feature Adopters
 - High-Activity Users
 - Model-Predicted High-Value Companies
 
-### 🔄 Future Enhancements (Strategies 6-7)
+###  Future Enhancements (Strategies 6-7)
 - Revenue Efficiency Analysis
 - Multi-Dimensional Scoring
 
 ---
 
-## 🛠️ Technical Implementation
+## Technical Implementation
 
 ### Method
 `ModelTrain.find_highest_revenue_generating_companies(top_n=20)`

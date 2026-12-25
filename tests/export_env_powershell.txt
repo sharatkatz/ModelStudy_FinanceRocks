@@ -1,0 +1,3 @@
+$env:PYTHONPATH = "c:\Users\shara\Documents\PersonalBackedup\Resume\FinnDotNo\Accountor Case Study\Senior Data Scientist - Case Materials - outer\Senior Revenue Analyst - Case Materials - inner\ModelStudy_FinanceRocks\src;
+c:\Users\shara\Documents\PersonalBackedup\Resume\FinnDotNo\Accountor Case Study\Senior Data Scientist - Case Materials - outer\Senior Revenue Analyst - Case Materials - inner\ModelStudy_FinanceRocks\src\ModelStudy_FinanceRocks"; 
+python -m pytest -v "c:\Users\shara\Documents\PersonalBackedup\Resume\FinnDotNo\Accountor Case Study\Senior Data Scientist - Case Materials - outer\Senior Revenue Analyst - Case Materials - inner\ModelStudy_FinanceRocks\tests"
